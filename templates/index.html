@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dyna's To do list</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <h1>Dyna's Todo List</h1>
+
+    <form action="/ajouter" method="POST">
+        <input type="text" name="contenu" placeholder="Ajouter une tâche">
+        <button type="submit">Ajouter</button>
+    </form>
+
+    <ul>
+        {% for tache in liste_taches %}
+            <li class="{{'terminée' if tache.faite else 'en cours'}}">
+                <div>
+                    <a href="/cocher/{{loop.index0 }}" style="text-decoration: underline; margin-right: 10px;">
+                        {{"✅" if tache.faite else "⬜"}}
+                    </a>
+                    <span>{{ tache.texte }}</span>
+                </div>
+                <a href="/supprimer/{{ loop.index0 }}" class="btn-suppr">Supprimer</a>
+            </li>
+        {% endfor %}
+    </ul>
+
+</body>
+</html>

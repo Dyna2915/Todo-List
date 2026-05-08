@@ -1,0 +1,57 @@
+body {
+    background-color: #0f1d33;
+    font-family: Arial, sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding-top: 500px;
+}
+
+h1 {
+    color: #be5c00;
+}
+
+form {
+    background: #ffffff;
+    padding: 10px;
+    border-radius: 8px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}
+
+input {
+    padding: 10px;
+    border: 1px solid #df9738;
+    border-radius: 20px;
+}
+
+button {
+    background-color: #60738d;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+li {
+    background: rgb(241, 241, 241);
+    margin-top: 10px;
+    padding: 10px;
+    width: 300px;
+    display: flex;
+    justify-content: space-between;
+    border-radius: 4px;
+}
+li.terminee {
+    background-color: #d4edda; /* Vert clair */
+    color: #155724; /* Texte vert foncé */
+    text-decoration: line-through; /* Barre le texte */
+    opacity: 0.7; /* Rend la tâche un peu plus transparente */
+}
+
+.btn-suppr {
+    color: #dc3545;
+    text-decoration: none;
+    font-size: 0.8em;
+}
