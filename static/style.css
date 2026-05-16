@@ -1,57 +1,199 @@
-body {
-    background-color: #0f1d33;
-    font-family: Arial, sans-serif;
+/* Variables de couleurs pour la page*/
+:root {
+    --bg-dark: #0d1117; /*Fond de la page*/
+    --card-dark : #161b22;/*Fond du bloc*/
+    --neon-cyan: #00f2fe; /*Bleu néon électrique*/
+    --neon-magenta: #ff007f; /* Rose néon*/
+    --text-color: #f0f6fc; /*Couleur du text*/
+}
+
+/* Sytle générale de la page*/
+body{
+    background-color: var(--bg-dark);
+    color: var(--text-color);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
     display: flex;
-    flex-direction: column;
+    justify-content: center;
     align-items: center;
-    padding-top: 500px;
+    min-height: 100vh;
+    margin: 0;
 }
-
-h1 {
-    color: #be5c00;
+/* Style bloc principal*/
+.container {
+    background-color: var(--card-dark);
+    padding: 30px;
+    border-radius: 16px;
+    width: 100%;
+    max-width: 500px;
+    border: 1px solid rgba(0,242,254,0.2);
+    box-shadow: 0 0 15px rgba(0,254,254,0.1), 0 0 30px rgba(0,242,254,0.05);
 }
-
-form {
-    background: #ffffff;
-    padding: 10px;
-    border-radius: 8px;
-    box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+/* Style du titre*/
+h1{
+    text-align: center;
+    color:var(--neon-magenta);
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin-bottom: 30px;
+    text-shadow:0 0 5px var(--neon-magenta), 0 0 10px var(--neon-magenta);
 }
-
-input {
-    padding: 10px;
-    border: 1px solid #df9738;
-    border-radius: 20px;
-}
-
-button {
-    background-color: #60738d;
-    color: white;
-    border: none;
-    padding: 10px 20px;
-    border-radius: 4px;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-li {
-    background: rgb(241, 241, 241);
-    margin-top: 10px;
-    padding: 10px;
-    width: 300px;
+/* Style du formulaire d'ajout*/
+.input-group{ 
     display: flex;
-    justify-content: space-between;
-    border-radius: 4px;
+    gap: 10px;
+    margin-bottom: 25px;
 }
-li.terminee {
-    background-color: #d4edda; /* Vert clair */
-    color: #155724; /* Texte vert foncé */
-    text-decoration: line-through; /* Barre le texte */
-    opacity: 0.7; /* Rend la tâche un peu plus transparente */
+input[type="text"]{
+    flex: 1;
+   background-color: rgba(255,255,255,0.05);
+   border: 1px solid rgba(0,242,254,0.3);
+   border-radius: 8px;
+   padding: 12px;
+   color: white;
+   font-size: 1rem;
+   outline: none;
+   transition:all 0.3s ease;
+}
+input[type="text"]:focus{
+    border-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+button{
+    background: transparent;
+    border: 2px solid var(--neon-magenta);
+    color: var(--neon-magenta);
+    border-radius: 8px;
+    padding: 12px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    text-shadow: 0 0 5px var(--neon-magenta);
+    box-shadow: 0 0 5px rgba(255,0,127,0.2);
+}
+button:hover{
+    background-color: var(--neon-magenta);
+    color: var(--bg-dark);
+    box-shadow: 0 0 15px var(--neon-magenta);
+    text-shadow: none;
+}
+/* Style de la liste des tâches*/
+ul{
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+li{
+   background-color: rgba(255,255,255,0.02);
+   border-bottom: 1px solid rgba(255,0,127,0.1);
+   padding: 15px 10px;
+   display: flex;
+   justify-content: space-between;
+   align-items: center;
+   transition: all 0.2s ease; 
+}
+li:hover{
+    background-color: rgba(0,242,254,0.3);
+    border-bottom-color:var(--neon-cyan);
+}
+/* Checkbox*/
+input[type="checkbox"]{
+   appearance: none;
+   width: 20px;
+   height: 20px;
+   border: 2px solid var(--neon-cyan);
+   border-radius: 4px;
+   cursor: pointer;
+   position: relative;
+   margin-right: 15px;
+   transition: all 0.2s ease;
 }
 
-.btn-suppr {
-    color: #dc3545;
+input[type="checkbox"]:checked{
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
+}
+
+input[type="checkbox"]:checked:before{
+    content:"✓";
+    position: absolute;
+    color: var(--bg-dark);
+    font-size:14px;
+    font-weight: bold;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+/* Texte de la taches */
+.todo-text{
+    flex:1;
+    font-size:1rem;
+}
+/* Tache faite*/
+.completed {
+    color:#6e7681;
+    text-decoration: line-through;
+}
+/* Bouton de suppression*/
+.delete-btn{
+   color:#6e7681;
+   text-decoration: none;
+   font-size: 1.2rem;
+   transition:all 0.2s ease;
+}
+.delete-btn:hover{
+    color: var(--neon-magenta);
+    text-shadow: 0 0 8pxar(--neon-magenta);
+}
+/* Style pour la zone du graphique */
+.chart-container {
+    width: 250px;
+    margin: 0 auto 25px auto; /* Centre le graphique et ajoute de l'espace en bas */
+}
+
+/* Style pour le message de félicitations */
+.bravo-message {
+    background-color: rgba(0, 242, 254, 0.1);
+    border: 2px dashed var(--neon-cyan);
+    color: var(--neon-cyan);
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    font-weight: bold;
+    margin-bottom: 25px;
+    text-shadow: 0 0 8px var(--neon-cyan);
+    box-shadow: 0 0 15px rgba(0, 242, 254, 0.2);
+    animation: pulse 2s infinite; /* Petit effet de pulsation pour le style */
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.02); }
+    100% { transform: scale(1); }
+}
+/* Style pour la nouvelle case à cocher néon */
+.neon-checkbox-link {
     text-decoration: none;
-    font-size: 0.8em;
+    margin-right: 15px;
+    display: inline-block;
+    vertical-align: middle;
+}
+
+.neon-box {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--neon-cyan);
+    border-radius: 4px;
+    color: var(--bg-dark); /* Couleur du crochet (V) */
+    font-weight: bold;
+    font-size: 13px;
+    transition: all 0.2s ease;
+    background-color: transparent;
+}
+
+.neon-box.checked {
+    background-color: var(--neon-cyan);
+    box-shadow: 0 0 10px var(--neon-cyan);
 }

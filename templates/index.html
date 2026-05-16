@@ -1,32 +1,84 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="fr">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dyna's To do list</title>
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 <body>
-    <h1>Dyna's Todo List</h1>
 
-    <form action="/ajouter" method="POST">
-        <input type="text" name="contenu" placeholder="Ajouter une tâche">
-        <button type="submit">Ajouter</button>
-    </form>
+    <div class="container">
+        <h1>Dyna's Todo List</h1>
 
-    <ul>
-        {% for tache in liste_taches %}
-            <li class="{{'terminée' if tache.faite else 'en cours'}}">
-                <div>
-                    <a href="/cocher/{{loop.index0 }}" style="text-decoration: underline; margin-right: 10px;">
-                        {{"✅" if tache.faite else "⬜"}}
-                    </a>
-                    <span>{{ tache.texte }}</span>
-                </div>
-                <a href="/supprimer/{{ loop.index0 }}" class="btn-suppr">Supprimer</a>
-            </li>
-        {% endfor %}
-    </ul>
+        {% if bravo %}
+            <div class="bravo-message">
+                🚀 BIEN JOUÉ ! TOUTES LES TÂCHES SONT ACCOMPLIES ! 🌟
+            </div>
+        {% endif %}
 
+        {% if total > 0 %}
+            <div class="chart-container">
+                <canvas id="progressionChart"></canvas>
+            </div>
+        {% endif %}
+
+        <form action="/ajouter" method="POST">
+            <div class="input-group">
+                <input type="text" name="contenu" placeholder="Ajouter une tâche" required>
+                <button type="submit">Ajouter</button>
+            </div>
+        </form>
+
+        <ul>
+            {% for tache in liste_taches %}
+                <li>
+                    <div>
+                        <a href="/cocher/{{ loop.index0 }}" class="neon-checkbox-link">
+                            {% if tache.faite %}
+                                <span class="neon-box checked">✓</span>
+                            {% else %}
+                                <span class="neon-box"></span>
+                            {% endif %}
+                        </a>
+                        
+                        <span class="todo-text {{ 'completed' if tache.faite else '' }}">{{ tache.texte }}</span>
+                    </div>
+                    <a href="/supprimer/{{ loop.index0 }}" class="delete-btn">🗑️</a>
+                </li>
+            {% endfor %}
+        </ul>
+    </div>
+
+    <script>
+        // On récupère les valeurs de Flask. S'il n'y a rien, on met 0.
+        const faites = parseInt("{{ faites }}") || 0;
+        const aFaire = parseInt("{{ a_faire }}") || 0;
+
+        if (faites > 0 || aFaire > 0) {
+            const ctx = document.getElementById('progressionChart').getContext('2d');
+            new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Accomplies', 'À faire'],
+                    datasets: [{
+                        data: [faites, aFaire],
+                        backgroundColor: ['#00f2fe', '#ff007f'], // Bleu cyan et Rose magenta
+                        borderColor: '#161b22',
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    plugins: {
+                        legend: {
+                            labels: { color: '#f0f6fc' }
+                        }
+                    }
+                }
+            });
+        }
+    </script>
 </body>
 </html>
